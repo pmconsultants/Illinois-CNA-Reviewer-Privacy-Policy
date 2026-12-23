@@ -96,7 +96,7 @@
     <p class="meta">
       <strong>Application:</strong> Illinois CNA Reviewer (iOS &amp; iPadOS)<br />
       <strong>Effective Date:</strong> December 22, 2026<br />
-      <strong>Last Updated:</strong> December 22, 2026
+      <strong>Last Updated:</strong> December 23, 2026
     </p>
 
     <div class="summary-box">
@@ -114,7 +114,7 @@
     </p>
     <ul>
       <li>
-        <strong>Local Account Information:</strong> When you create an account in the App, you provide your full name, email address, and password. Your password is never stored in plain text; it is protected using a unique random cryptographic salt and SHA-256 hashing. Your account profile, hashed credentials, and 3-day free trial start date are stored securely in <strong>Apple Keychain</strong> on your device (configured as device-only storage).
+        <strong>Local Account Information:</strong> When you create an account in the App, you provide your full name, email address, and password. Your password is never stored in plain text; it is protected using a unique random cryptographic salt and a password-hashing algorithm. Your account profile, hashed credentials, and 3-day free trial start date are stored in <strong>Apple Keychain</strong> on your device (configured as device-only storage).
       </li>
       <li>
         <strong>Study Progress &amp; Preferences:</strong> Your quiz answers, practice session history, exam scores, missed questions, bookmarked questions, flashcard mastery status, study streak, and daily question goal are stored locally on your device using Apple’s <code>UserDefaults</code> storage.
@@ -144,7 +144,7 @@
 
     <h2>5. Data Security</h2>
     <p>
-      We rely on Apple’s built-in platform security features, including encrypted Apple Keychain storage for account records and iOS/iPadOS application sandboxing for study progress. Because data is stored locally on your device, protecting your device with a passcode, Face ID, or Touch ID helps keep your information secure.
+      We rely on Apple’s built-in platform security features, including Apple Keychain storage for account records and iOS/iPadOS application sandboxing for study progress. Because data is stored locally on your device, protecting your device with a passcode, Face ID, or Touch ID helps keep your information secure.
     </p>
 
     <h2>6. Data Retention, Resetting Progress &amp; Deleting Your Account</h2>
@@ -156,10 +156,10 @@
         <strong>Reset Study Progress:</strong> Go to <strong>Dashboard &rarr; Settings &rarr; Reset All Study Progress</strong> to clear your quiz history, mastery stats, and bookmarks while keeping your account.
       </li>
       <li>
-        <strong>Delete Account:</strong> Go to <strong>Dashboard &rarr; Settings &rarr; Delete Account</strong> to permanently erase your local account profile and credentials from Apple Keychain and reset all local study progress.
+        <strong>Delete Account:</strong> Go to <strong>Dashboard &rarr; Settings &rarr; Delete Account</strong> to erase your app account profile and credentials from the App’s accessible Apple Keychain storage and reset all local study progress.
       </li>
       <li>
-        <strong>Uninstall the App:</strong> Deleting the App removes locally stored study data from your device.
+        <strong>Uninstall the App:</strong> Deleting the App removes its application sandbox, including locally stored study data in <code>UserDefaults</code>. Apple Keychain behavior and keychain item removal may depend on the App’s configuration and iOS; use <strong>Delete Account</strong> before uninstalling if you want to explicitly remove the app account credentials.
       </li>
     </ul>
     <p>
